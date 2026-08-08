@@ -1,0 +1,971 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    
+}
+
+/* font main*/
+    .bitcount-single-main {
+    font-family: "Bitcount Single", system-ui;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:
+        "slnt" 0,
+        "CRSV" 0.5,
+        "ELSH" 0,
+        "ELXP" 0;
+    }
+
+/* hero section */
+.hero {
+    margin-top: 10rem;
+}
+
+body {
+    background-color: black;
+    scrollbar-color:inherit;
+}
+
+.titolo .lettera,
+.sotto-titolo .lettera {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: xilofono 0.5s ease-out forwards;
+}
+
+@keyframes xilofono {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.titolo{
+    font-family: "Bitcount Single", system-ui;
+    font-size: 6.5rem;
+    text-align: center;
+    color: white;
+}
+
+.sotto-titolo{
+    font-family: "Bitcount Single", system-ui;
+    font-size: 2rem;
+    text-align: center;
+    color: white;
+}
+
+.buttons{
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.lavori, .le-mie-ambizioni {
+    color: black;
+    padding: 0.9rem 1.2rem;
+    font-size: 1rem;
+    border-radius: 0.8rem;
+    border-color: black;
+    box-shadow: none;
+    border: solid;
+    border-width: 2px;
+    font-family: "Bitcount Single", system-ui;
+}
+
+.lavori:hover, .le-mie-ambizioni:hover {
+    background-color: black;
+    color: white;
+    border-color: white;
+    
+}
+
+/* animazione carosello */
+
+.carousel-container {
+    width: 100%;
+    overflow: hidden;
+    background: black;
+    padding: 20px 0;
+    margin-top: 8rem;
+    margin-bottom: 8rem;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.carousel-track {
+    display: flex;
+    gap: 8px;
+    width: max-content;
+    animation: marquee 25s linear infinite reverse;
+}
+
+/* Pausa lo scorrimento se l'utente passa sopra con il mouse */
+.carousel-track:hover {
+    animation-play-state: paused;
+}
+
+.card {
+    /* Mostra esattamente 4 schede per riga su schermi grandi */
+    width: calc(25vw - 10px);
+    min-width: 220px;
+    height: 100px;
+    background: #000000;
+    border: 1px solid #333333;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Bitcount Single", sans-serif;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+/* Animazione per lo scorrimento infinito */
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* storia */
+.storia {
+    font-family: "Bitcount Single", system-ui;
+    color: white;
+    justify-self: center;
+    margin-top: 8rem;
+    margin-bottom: 8rem;
+}
+
+.la-mia-storia {
+    font-size: 5rem;
+    text-align: center;
+}
+
+.content-desc {
+    background: #000000;
+    border-radius: 1rem;
+    padding: 1rem 2rem;
+}
+
+.descrizione-storia {
+    font-size: 1.5rem;
+    text-align: center;
+    opacity: 0.5;
+}
+
+
+/* Effetto blur*/
+
+/* Ogni riga si comporta come un blocco indipendente */
+.riga-storia {
+    display: block;
+    margin-bottom: 0.4em; /* Sostituisce lo spazio dei vecchi <br> */
+    animation: scrollBlurEffect linear both;
+    animation-timeline: view();
+    animation-range: cover 10% cover 90%;
+}
+
+/* 1. Dichiariamo la timeline basata sul contenitore della storia */
+.storia {
+    view-timeline-name: --storiaTimeline;
+    view-timeline-axis: block;
+}
+
+/* 2. Stile base delle righe */
+.riga-storia {
+    display: block;
+    margin-bottom: 0.4em;
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(15px);
+    
+    animation: revealLine linear both;
+    animation-timeline: --storiaTimeline;
+}
+
+/* 3. Scaliamo l'intervallo affinché partano in sequenza 
+   ma l'ultima finisca ESATTAMENTE a contain 50% (a metà schermo) */
+.riga-storia:nth-child(1) { animation-range: entry 0% contain 10%; }
+.riga-storia:nth-child(2) { animation-range: entry 5% contain 15%; }
+.riga-storia:nth-child(3) { animation-range: entry 10% contain 20%; }
+.riga-storia:nth-child(4) { animation-range: entry 15% contain 25%; }
+.riga-storia:nth-child(5) { animation-range: entry 20% contain 30%; }
+.riga-storia:nth-child(6) { animation-range: entry 25% contain 35%; }
+.riga-storia:nth-child(7) { animation-range: entry 30% contain 40%; }
+.riga-storia:nth-child(8) { animation-range: entry 35% contain 45%; }
+.riga-storia:nth-child(9) { animation-range: entry 40% contain 50%; }
+
+@keyframes revealLine {
+    0% {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translateY(15px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px); /* 100% nitide */
+        transform: translateY(0);
+    }
+}
+
+
+/* --- SEZIONE COMPETENZE: CENTRATA E CON SPAZIATURA PERFETTA --- */
+
+
+.competenze-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 5rem;
+    margin-top: 8rem;
+    margin-bottom: 8rem;
+}
+
+.competenze-testo {
+    width: 40%;
+    text-align: left;
+}
+
+.titolo-competenze {
+    font-family: "Bitcount Single", system-ui;
+    font-size: 5rem;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    margin-top: 0 !important;
+}
+
+.sottotitolo-competenze {
+    font-family: monospace;
+    font-size: 1.2rem;
+    color: #cccccc;
+    line-height: 1.5;
+    margin-top: 0 !important;
+    font-family: "Bitcount Single", system-ui;
+}
+
+.competenze-carosello {
+    width: 42%;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 0 !important;
+}
+
+.freccia {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    user-select: none;
+    margin-top: 0 !important;
+}
+
+.freccia:hover {
+    background: white;
+    color: black;
+    transform: scale(1.1);
+}
+
+.viewport {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 0 !important;
+}
+
+.track {
+    display: flex;
+    will-change: transform;
+    margin-top: 0 !important;
+}
+
+.slide-card {
+    flex: 0 0 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+    min-height: 380px; /* Quadrata ma leggermente allungata */
+    margin-top: 0 !important;
+}
+
+/* Annulla il margine superiore forzato dalla regola globale */
+.slide-card h3,
+.slide-card p {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.slide-card h3 {
+    font-family: "Bitcount Single", system-ui;
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 1.2rem !important;
+}
+
+.slide-card p {
+    font-family: "Bitcount Single", system-ui;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #cccccc;
+}
+
+/* Responsive per mobile */
+@media (max-width: 900px) {
+    .competenze-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 3rem;
+    }
+    .competenze-testo, .competenze-carosello {
+        width: 100%;
+    }
+}
+
+/* faq */
+
+/* --- SEZIONE FAQ --- */
+.faq-sezione {
+    width: 100%;
+    padding: 8rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.faq-content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 5rem;
+}
+
+.faq-list {
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.faq-title-side {
+    width: 35%;
+    text-align: left;
+}
+
+.faq-titolo-principale {
+    font-family: "Bitcount Single", system-ui;
+    font-size: 5rem;
+    color: white;
+    line-height: 1.1;
+    margin: 0;
+    justify-self: center;
+}
+
+.faq-item {
+    background-color: #ffffff;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.paragrafo {
+    margin-top: 0;
+    font-family: "Bitcount Single", system-ui;
+}
+
+.faq-question {
+    width: 100%;
+    margin-top: 0;
+    background: transparent;
+    border: none;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-family: monospace;
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #000000;
+    box-sizing: border-box;
+}
+
+
+/* Spaziatore invisibile a sinistra (stessa larghezza dell'icona: 40px) per centrare matematicamente il testo */
+.faq-spacer {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    visibility: hidden;
+}
+
+/* Il testo occupa lo spazio centrale ed è perfettamente centrato */
+.faq-question span:nth-child(2) {
+    flex: 1;
+    text-align: center;
+    white-space: normal;
+}
+
+/* Icona a destra (larga 40px) */
+.faq-icon {
+    background-color: #000000;
+    color: #ffffff;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    margin-top: 0;
+}
+
+.svg-freccia {
+   transition: transform 0.3s ease; 
+}
+
+.faq-item.active .svg-freccia {
+    transform: rotate(180deg);
+}
+
+
+/* Contenuto della risposta */
+.faq-answer {
+    max-height: 0;
+    margin-top: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.3s ease;
+    background-color: #ffffff;
+    color: #333333;
+    font-family: monospace;
+    font-size: 1rem;
+    line-height: 1.6;
+    font-family: "Bitcount Single", system-ui;
+    padding: 0 2rem;
+    box-sizing: border-box;
+}
+
+.faq-answer p, 
+.faq-answer ul {
+    margin: 0;
+    padding-bottom: 1.5rem;
+}
+
+.faq-answer ul {
+    padding-left: 1.5rem;
+}
+
+.faq-answer li {
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive per mobile */
+@media (max-width: 900px) {
+    .faq-content-wrapper {
+        flex-direction: column;
+        text-align: center;
+        gap: 3rem;
+    }
+    .faq-list {
+        width: 100%;
+        order: 2;
+    }
+    .faq-title-side {
+        width: 100%;
+        text-align: center;
+        order: 1;
+    }
+    .faq-question {
+        justify-content: space-between;
+    }
+    .faq-spacer {
+        display: none;
+    }
+    .faq-question span:nth-child(2) {
+        text-align: left;
+        flex: 1;
+    }
+}
+
+/* --- SEZIONE PROGETTI 2x2 --- */
+.progetti-sezione {
+    width: 100%;
+    padding: 8rem 2rem;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+}
+
+.progetti-wrapper {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.progetti-titolo {
+    font-family: "Bitcount Single", system-ui, sans-serif;
+    font-size: 5rem;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 4rem;
+    line-height: 1.1;
+}
+
+/* Griglia fissa 2x2 su desktop */
+.progetti-grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+/* Singola Card */
+.progetto-card {
+    background-color: #0a0a0a;
+    border: 1px solid #222222;
+    border-radius: 6px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.progetto-card:hover {
+    border-color: #ffffff;
+    transform: translateY(-4px);
+}
+
+.progetto-nome {
+    font-family: monospace;
+    font-size: 1.35rem;
+    font-family: "Bitcount Single", system-ui;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.progetto-desc {
+    font-family: monospace;
+    font-family: "Bitcount Single", system-ui;
+    font-size: 0.95rem;
+    color: #999999;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+/* Pulsanti coordinati */
+.progetto-btns {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-progetto {
+    font-family: monospace;
+    font-size: 0.9rem;
+    text-decoration: none;
+    padding: 0.75rem 1.25rem;
+    border-radius: 4px;
+    text-align: center;
+    flex: 1;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-family: "Bitcount Single", system-ui;
+    font-weight: bold;
+}
+
+/* Stile Pulsante Blueprint (Bordo bianco) */
+.btn-outline {
+    background: transparent;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+}
+
+.btn-outline:hover {
+    background: #ffffff;
+    color: #000000;
+}
+
+/* Stile Pulsante Progetto (Pieno bianco) */
+.btn-filled {
+    background: #ffffff;
+    border: 1px solid #ffffff;
+    color: #000000;
+}
+
+.btn-filled:hover {
+    background: transparent;
+    color: #ffffff;
+}
+
+/* Responsive per schermi piccoli (torna a 1 colonna su mobile) */
+@media (max-width: 768px) {
+    .progetti-grid-2x2 {
+        grid-template-columns: 1fr;
+    }
+    .progetti-titolo {
+        font-size: 3.5rem;
+    }
+}
+
+/* --- SEZIONE CONTATTI & FOOTER --- */
+.contatti-sezione {
+    width: 100%;
+    padding: 8rem 2rem 8rem 2rem;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+}
+
+.contatti-wrapper {
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contatti-titolo {
+    font-family: "Bitcount Single", system-ui, sans-serif;
+    font-size: 5rem;
+    color: #ffffff;
+    margin-bottom: 3rem;
+    line-height: 1.1;
+}
+
+.contatti-card {
+    background-color: #0a0a0a;
+    border: 1px solid #222222;
+    border-radius: 6px;
+    padding: 3rem 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.contatti-testo {
+    font-family: monospace;
+    font-size: 1.05rem;
+    color: #aaaaaa;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+}
+
+/* Griglia e stile pulsanti contatti */
+.contatti-btns {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.contatti-btns .btn-progetto {
+    font-family: monospace;
+    font-size: 1rem;
+    text-decoration: none; /* Rimuove la sottolineatura */
+    padding: 1.1rem 2.2rem; /* Pulsanti "cicciotelli" */
+    border-radius: 50px; /* Bordi molto arrotondati a pillola */
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-block;
+    transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+/* 1. WhatsApp Verde */
+.btn-whatsapp {
+    background-color: #25D366;
+    border: none;
+    color: #ffffff;
+}
+
+.btn-whatsapp:hover {
+    background-color: #20ba5a;
+    transform: translateY(-3px);
+}
+
+/* 2. Email con gradiente Gmail (al centro) */
+.btn-email {
+    background: linear-gradient(135deg, #4285F4, #34A853, #FBBC05, #EA4335);
+    border: none;
+    color: #ffffff;
+}
+
+.btn-email:hover {
+    opacity: 0.9;
+    transform: translateY(-3px);
+}
+
+/* 3. GitHub Bianco */
+.btn-github {
+    background-color: #ffffff;
+    border: 1px solid #ffffff;
+    color: #000000;
+}
+
+.btn-github:hover {
+    background: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* Sotto-footer minimale */
+.sito-footer {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: #666666;
+    border-top: 1px solid #1a1a1a;
+    padding-top: 2rem;
+}
+
+/* Responsive per mobile */
+@media (max-width: 768px) {
+    .contatti-titolo {
+        font-size: 3.5rem;
+    }
+    .contatti-btns {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .contatti-btns .btn-progetto {
+        width: 100%;
+    }
+}
+
+/* Pulsante tondo fisso in basso a destra */
+.btn-privacy-palla {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 48px;
+    height: 48px;
+    background-color: #0a0a0a;
+    border: 1px solid #333333;
+    border-radius: 50%;
+    color: #ffffff;
+    font-family: "Bitcount Single", system-ui, sans-serif;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-privacy-palla:hover {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+    transform: scale(1.1);
+}
+
+/* Stile della Finestra Modale */
+.privacy-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    box-sizing: border-box;
+}
+
+.privacy-modal.active {
+    display: flex;
+}
+
+.privacy-content {
+    background-color: #0a0a0a;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    padding: 2.5rem;
+    max-width: 600px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    color: #cccccc;
+    font-family: monospace;
+    text-align: left;
+}
+
+.privacy-content h3 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-family: "Bitcount Single", system-ui, sans-serif;
+}
+
+.privacy-data {
+    font-size: 0.85rem;
+    color: #777777;
+    margin-bottom: 1.5rem;
+}
+
+.privacy-testo-interno p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    color: #aaaaaa;
+}
+
+.privacy-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* --- OTTIMIZZAZIONE RESPONSIVE PER TABLET E TELEFONO (fino a 1024px) --- */
+@media (max-width: 1024px) {
+
+    /* Spaziature generali tra le sezioni per evitare troppi contenuti visibili insieme */
+    .hero {
+        margin-top: 6rem;
+    }
+    
+    .storia, 
+    .carousel-container, 
+    .competenze-container, 
+    .faq-sezione, 
+    .progetti-sezione, 
+    .contatti-sezione {
+        margin-top: 5rem !important;
+        margin-bottom: 5rem !important;
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+
+    /* Titoli principali scalati per non andare a capo male */
+    .titolo {
+        font-size: 4.5rem;
+    }
+    .sotto-titolo {
+        font-size: 1.5rem;
+    }
+    .la-mia-storia,
+    .titolo-competenze,
+    .faq-titolo-principale,
+    .progetti-titolo,
+    .contatti-titolo {
+        font-size: 3.5rem !important;
+        text-align: center !important;
+    }
+
+    /* 1. SEZIONE COMPETENZE: Titolo sopra, carosello sotto */
+    .competenze-container {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 2.5rem !important;
+        width: 90% !important;
+    }
+    .competenze-testo, 
+    .competenze-carosello {
+        width: 100% !important;
+        text-align: center !important;
+    }
+    .sottotitolo-competenze {
+        text-align: center !important;
+    }
+
+    /* 2. SEZIONE FAQ: Titolo sopra, domande sotto */
+    .faq-content-wrapper {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 2.5rem !important;
+        width: 90% !important;
+    }
+    .faq-title-side {
+        width: 100% !important;
+        order: 1 !important; /* Forza il titolo in cima */
+        text-align: center !important;
+    }
+    .faq-list {
+        width: 100% !important;
+        order: 2 !important; /* Forza la lista FAQ sotto */
+    }
+    .faq-question span:nth-child(2) {
+        text-align: left !important; /* Mantiene leggibile la domanda */
+    }
+    .faq-spacer {
+        display: none !important;
+    }
+
+    /* 3. SEZIONE PROGETTI: Titolo sopra, 1, 2, 3, 4 uno sopra l'altro */
+    .progetti-grid-2x2 {
+        grid-template-columns: 1fr !important; /* 1 sola colonna */
+        gap: 1.5rem !important;
+    }
+    .progetti-wrapper {
+        width: 90% !important;
+    }
+
+    /* Contatti e pulsanti a colonna su mobile */
+    .contatti-btns {
+        flex-direction: column !important;
+        gap: 1rem !important;
+    }
+    .contatti-btns .btn-progetto {
+        width: 100% !important;
+    }
+}
+
+/* Ulteriore adattamento per schermi molto piccoli (smartphone stretti < 480px) */
+@media (max-width: 480px) {
+    .titolo {
+        font-size: 3.5rem;
+    }
+    .la-mia-storia,
+    .titolo-competenze,
+    .faq-titolo-principale,
+    .progetti-titolo,
+    .contatti-titolo {
+        font-size: 2.8rem !important;
+    }
+    .slide-card {
+        padding: 1.5rem 1rem;
+        min-height: 320px;
+    }
+}
+

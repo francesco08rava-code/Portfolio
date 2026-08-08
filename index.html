@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="it" translate="no">
+    <head>
+
+        <meta name="google" content="notranslate">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&display=swap" rel="stylesheet">
+
+        <meta charset="utf-8">
+        <title>Webly portfolio</title>
+        <link rel="stylesheet" href="style.css">
+
+        <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+        <style>
+            /* Aggiungi questo stile per fare in modo che lo sfondo stellato stia dietro a tutto */
+            #particleCanvas {
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100vw;
+              height: 100vh;
+              z-index: -1; /* Mette lo sfondo dietro i testi e i bottoni */
+              pointer-events: none;
+            }
+            /* Assicurati che la sezione hero sia trasparente per vedere le stelle */
+            .hero {
+              position: relative;
+              z-index: 1;
+            }
+        </style>
+    </head>
+
+    <body class="notranslate">
+
+        <canvas id="particleCanvas"></canvas>
+
+        <div class="hero">
+            <section class="titoli">
+                <h1 class="titolo">il mio<br>portfolio</h1>
+                <p class="sotto-titolo">Esplora la mia raccolta di progetti digitali <br> e scopri la visione dietro a ogni riga di codice.</p>
+            </section>
+
+            <div class="buttons" data-aos="zoom-in-up" data-aos-delay="2700">
+                <button class="lavori">Scopri i miei lavori</button>
+                <button class="le-mie-ambizioni">Le mie ambizioni</button>
+            </div>
+        </div>
+
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <div class="card">Fiducia</div>
+                <div class="card">Professionalità</div>
+                <div class="card">Trasparenza</div>
+                <div class="card">Passione</div>
+                <div class="card">Scalabilità</div>
+                <div class="card">Disciplina</div>
+                <div class="card">Accessibilità</div>
+                <div class="card">Realtà</div>
+
+                <div class="card">Fiducia</div>
+                <div class="card">Professionalità</div>
+                <div class="card">Trasparenza</div>
+                <div class="card">Passione</div>
+                <div class="card">Scalabilità</div>
+                <div class="card">Disciplina</div>
+                <div class="card">Accessibilità</div>
+                <div class="card">Realtà</div>
+            </div>
+        </div>
+
+        <div class="storia">
+    <section class="content-storia">
+        <h2 class="la-mia-storia">La mia storia</h2>
+        <section class="content-desc">
+            <h3 class="descrizione-storia">
+                <span class="riga-storia" style="--i: 1;">"Fin da piccolo ho sempre desiderato lavorare nel mondo online.</span>
+                <span class="riga-storia" style="--i: 2;">Durante il mio percorso di studi in Digital Marketing</span>
+                <span class="riga-storia" style="--i: 3;">ho capito che il vero valore sta nel coniugare</span>
+                <span class="riga-storia" style="--i: 4;">la promozione web con la creazione tecnica dei siti.</span>
+                <span class="riga-storia" style="--i: 5;">Per questo motivo ho deciso di unire i due mondi:</span>
+                <span class="riga-storia" style="--i: 6;">sto affiancando alle competenze pubblicitarie</span>
+                <span class="riga-storia" style="--i: 7;">lo studio di HTML, CSS e JavaScript,</span>
+                <span class="riga-storia" style="--i: 8;">con l'obiettivo di offrire soluzioni digitali complete,</span>
+                <span class="riga-storia" style="--i: 9;">dalla struttura del sito alla generazione di traffico qualificato."</span>
+            </h3>
+        </section>
+    </section>
+</div>
+        
+        <script>
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+
+            let particles = [];
+            const particleCount = 86;
+            const particleSize = 2;
+            const particleColor = '#ffffff';
+            const particleSpeed = 0.1;
+            const particleType = 'stars';
+
+            const initParticles = () => {
+              particles = [];
+              for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                  x: Math.random() * canvas.width,
+                  y: Math.random() * canvas.height,
+                  vx: (Math.random() - 0.5) * particleSpeed * 2,
+                  vy: (Math.random() - 0.5) * particleSpeed * 2,
+                  size: Math.random() * particleSize + 1
+                });
+              }
+            };
+
+            const drawStar = (ctx, x, y, size) => {
+              const spikes = 5;
+              const outerRadius = size;
+              const innerRadius = size * 0.4;
+              let rot = Math.PI / 2 * 3;
+              const step = Math.PI / spikes;
+
+              ctx.beginPath();
+              ctx.moveTo(x, y - outerRadius);
+              for (let i = 0; i < spikes; i++) {
+                ctx.lineTo(x + Math.cos(rot) * outerRadius, y + Math.sin(rot) * outerRadius);
+                rot += step;
+                ctx.lineTo(x + Math.cos(rot) * innerRadius, y + Math.sin(rot) * innerRadius);
+                rot += step;
+              }
+              ctx.closePath();
+              ctx.fill();
+            };
+
+            const animate = () => {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+              particles.forEach(particle => {
+                particle.x += particle.vx;
+                particle.y += particle.vy;
+
+                if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
+                if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
+
+                particle.x = Math.max(0, Math.min(canvas.width, particle.x));
+                particle.y = Math.max(0, Math.min(canvas.height, particle.y));
+
+                ctx.fillStyle = particleColor;
+                ctx.shadowColor = particleColor;
+                ctx.shadowBlur = 10;
+                
+                if (particleType === 'stars') {
+                  drawStar(ctx, particle.x, particle.y, particle.size);
+                } else {
+                  ctx.beginPath();
+                  ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              });
+
+              requestAnimationFrame(animate);
+            };
+
+            const resizeCanvas = () => {
+              canvas.width = window.innerWidth;
+              canvas.height = window.innerHeight;
+              initParticles();
+            };
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            animate();
+        </script>  
+        
+        <div class="le-mie-competenze">
+          <section class="competenze-container">
+            <div class="competenze-testo" data-aos="fade-right" data-aos-anchor-placement="bottom-bottom">
+              <h2 class="titolo-competenze">le mie<br>competenze</h2>
+              <p class="sottotitolo-competenze">scorri premendo le due frecce per vedere tutte le mie competenze</p>
+            </div>
+            
+            <div class="competenze-carosello" class="competenze-testo" data-aos="fade-left" data-aos-anchor-placement="bottom-bottom">
+              <button class="freccia" id="prevBtn">&#10094;</button>
+              
+              <div class="viewport">
+                <div class="track" id="sliderTrack">
+                  <div class="slide-card">
+                    <h3>HTML</h3>
+                    <p>Competenza nello sviluppo di pagine web moderne e ben strutturate. Realizzo siti web completi, landing page orientate alla conversione, portfolio professionali e altre soluzioni personalizzate in base alle esigenze del cliente.</p>
+                  </div>
+                  <div class="slide-card">
+                    <h3>CSS</h3>
+                    <p>Realizzo interfacce moderne, responsive e curate nei dettagli. Sono in grado di creare animazioni 2D e 3D, effetti visivi avanzati e layout per siti semplici e di media complessità, con particolare attenzione all'esperienza utente e all'estetica.</p>
+                  </div>
+                  <div class="slide-card">
+                    <h3>JavaScript</h3>
+                    <p>Sviluppo funzionalità interattive per siti web utilizzando JavaScript. Utilizzo variabili, condizioni, cicli, funzioni, array e oggetti, manipolo il DOM, gestisco eventi dell'utente, effettuo richieste API tramite fetch() e realizzo applicazioni web di base come calcolatrici, to-do list, quiz e altri componenti dinamici.</p>
+                  </div>
+                  <div class="slide-card">
+                    <h3>Modellazione 3D</h3>
+                    <p>Creo modelli 3D ottimizzati per il web, progettati per mantenere elevate prestazioni e migliorare l'impatto visivo dei siti attraverso elementi tridimensionali e animazioni.</p>
+                  </div>
+                  <div class="slide-card">
+                    <h3>Digital Marketing</h3>
+                    <p>Esperienza nella promozione digitale e nella comunicazione online. Mi occupo di email marketing, progettazione di materiale grafico promozionale, gestione di campagne pubblicitarie su Meta e altri servizi di marketing digitale personalizzati in base agli obiettivi del cliente.</p>
+                  </div>
+                  <div class="slide-card">
+                    <h3>Crescita continua</h3>
+                    <p>Aggiornato costantemente le mie competenze studiando nuove tecnologie e strumenti per offrire soluzioni sempre più moderne, efficaci e professionali.</p>
+                  </div>
+                </div>
+              </div>
+
+              <button class="freccia" id="nextBtn">&#10095;</button>
+            </div>
+          </section>
+        </div>
+
+        <section class="faq-sezione">
+    <div class="faq-content-wrapper" data-aos="fade-up" data-aos-anchor-placement="bottom-bottom" data-aos-duration="1200">
+        
+        <div class="faq-list">
+            
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="faq-spacer"></span>
+                    <span class="paragrafo">Perché lavorare con me?</span>
+                    <span class="faq-icon">
+                        <svg class="svg-freccia" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                </button>
+                <div class="faq-answer">
+                    <p class="risposta">Dietro questo progetto non c'è una grande agenzia impersonale, ma ci sono io: un ragazzo che sa quello che sa fare con una grande ambizione, tanta voglia di fare e la determinazione di mettermi in gioco. Lavoro a carte scoperte. Per me l'onestà viene prima di tutto: comunicazione diretta, zero giri di parole e trasparenza totale fin dal primo giorno.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="faq-spacer"></span>
+                    <span class="paragrafo">Come funzionano i tuoi prezzi?</span>
+                    <span class="faq-icon">
+                        <svg class="svg-freccia" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                </button>
+                <div class="faq-answer">
+                    <p class="risposta">I miei prezzi sono semplici e chiari al 100%. Il costo si basa sul pacchetto scelto (Basic, Pro o Avanzato). L'eventuale abbonamento di manutenzione mensile corrisponde al 50% del prezzo fisso del pacchetto. Eventuali richieste extra o personalizzazioni fuori pacchetto vengono sempre concordate in anticipo, con preventivi limpidi e senza alcun costo nascosto.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="faq-spacer"></span>
+                    <span class="paragrafo">Che cosa comprende la manutenzione?</span>
+                    <span class="faq-icon">
+                        <svg class="svg-freccia" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                </button>
+                <div class="faq-answer">
+                    <p class="risposta">L'abbonamento mensile è pensato per darti totale tranquillità ed è completamente facoltativo. Se decidi di attivarlo, è strutturato su tre aree chiave gestite con la massima trasparenza:</p>
+                    <ul>
+                        <li><strong>Piccole modifiche Frontend:</strong> Aggiornamenti continui e puntuali (testi, immagini, piccoli ritocchi grafici) per mantenere il sito sempre fresco.</li>
+                        <li><strong>Gestione Backend e Database:</strong> Controllo della parte nascosta, inclusa l'archiviazione e la gestione sicura delle email, dei moduli di contatto e dei dati dei clienti.</li>
+                        <li><strong>Sicurezza e Aggiornamenti:</strong> Manutenzione tecnica costante, patch di sicurezza, aggiornamenti di sistema e backup regolari per prevenire guasti o intrusioni.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span class="faq-spacer"></span>
+                    <span class="paragrafo">Come ci interfacceremo durante e dopo lo sviluppo del sito?</span>
+                    <span class="faq-icon">
+                        <svg class="svg-freccia" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </span>
+                </button>
+                <div class="faq-answer">
+                    <p class="risposta">La comunicazione per me è fondamentale. Ci confronteremo in modo semplice e diretto attraverso due canali principali:</p>
+                    <ul>
+                        <li><strong>WhatsApp:</strong> Per scambi veloci, domande rapide e un contatto quotidiano sempre aperto.</li>
+                        <li><strong>Google Meet (10-15 minuti su appuntamento):</strong> Brevi chiamate mirate per mostrarti l'avanzamento dei lavori, raccogliere i tuoi feedback in tempo reale e applicare subito le modifiche estetiche che preferisci.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="faq-title-side" class="competenze-testo" data-aos="fade-left" data-aos-anchor-placement="bottom-bottom">
+            <h2 class="faq-titolo-principale">FAQ</h2>
+        </div>
+
+    </div>
+        </section>
+
+        <section class="progetti-sezione">
+    <div class="progetti-wrapper">
+        
+        <h2 class="progetti-titolo">PROGETTI</h2>
+        
+        <div class="progetti-grid-2x2">
+            
+            <div class="progetto-content-1" data-aos="flip-right" data-aos-anchor-placement="bottom-bottom" >
+                <div class="progetto-card">
+                    <div class="progetto-content">
+                        <h3 class="progetto-nome">Nome Progetto 1</h3>
+                        <p class="progetto-desc">Breve descrizione del progetto focalizzata sul valore e sulle funzionalità principali realizzate.</p>
+                    </div>
+                    <div class="progetto-btns">
+                        <a href="#" target="_blank" class="btn-progetto btn-outline">Blueprint</a>
+                        <a href="#" target="_blank" class="btn-progetto btn-filled">Progetto</a>
+                    </div>
+                </div>
+
+            </div> 
+
+            <div class="progetto-content-2" data-aos="flip-left" data-aos-anchor-placement="bottom-bottom">    
+                <div class="progetto-card">
+                    <div class="progetto-content-2"></div>
+                    <div class="progetto-content">
+                        <h3 class="progetto-nome">Nome Progetto 2</h3>
+                        <p class="progetto-desc">Breve descrizione del progetto focalizzata sul valore e sulle funzionalità principali realizzate.</p>
+                    </div>
+                    <div class="progetto-btns">
+                        <a href="#" target="_blank" class="btn-progetto btn-outline">Blueprint</a>
+                        <a href="#" target="_blank" class="btn-progetto btn-filled">Progetto</a>
+                    </div>
+                </div>
+            </div>    
+
+            <div class="progetto-content-1" data-aos="flip-right" data-aos-anchor-placement="bottom-bottom" >
+                <div class="progetto-card">
+                    <div class="progetto-content-3"></div>
+                    <div class="progetto-content">
+                        <h3 class="progetto-nome">Nome Progetto 3</h3>
+                        <p class="progetto-desc">Breve descrizione del progetto focalizzata sul valore e sulle funzionalità principali realizzate.</p>
+                    </div>
+                    <div class="progetto-btns">
+                        <a href="#" target="_blank" class="btn-progetto btn-outline">Blueprint</a>
+                        <a href="#" target="_blank" class="btn-progetto btn-filled">Progetto</a>
+                    </div>
+                </div>
+            </div>    
+
+            <div class="progetto-content-2" data-aos="flip-left" data-aos-anchor-placement="bottom-bottom">
+                <div class="progetto-card">
+                    <div class="progetto-content-4"></div>
+                    <div class="progetto-content">
+                        <h3 class="progetto-nome">Nome Progetto 4</h3>
+                        <p class="progetto-desc">Breve descrizione del progetto focalizzata sul valore e sulle funzionalità principali realizzate.</p>
+                    </div>
+                    <div class="progetto-btns">
+                        <a href="#" target="_blank" class="btn-progetto btn-outline">Blueprint</a>
+                        <a href="#" target="_blank" class="btn-progetto btn-filled">Progetto</a>
+                    </div>
+                </div>
+            </div>    
+        </div>
+    </div>
+</section>
+
+        <section class="contatti-sezione" id="contatti">
+    <div class="contatti-wrapper">
+        
+        <h2 class="contatti-titolo">CONTATTI</h2>
+        
+        <div class="contatti-card">
+            <p class="contatti-testo">Hai un'idea, un progetto in mente o vuoi semplicemente fare due chiacchiere? Scrivimi direttamente sui canali qui sotto.</p>
+            
+            <div class="contatti-btns">
+                <a href="https://wa.me/tuonumero" target="_blank" class="btn-progetto btn-whatsapp" 
+                data-aos="flip-down" data-aos-anchor-placement="bottom-bottom" data-aos-duration="1000">WhatsApp</a>
+                <a href="mailto:tuaemail@example.com" class="btn-progetto btn-email"
+                data-aos="flip-down" data-aos-anchor-placement="bottom-bottom" data-aos-duration="1000"  data-aos-delay="500">Email</a>
+                <a href="https://github.com/tuonome" target="_blank" class="btn-progetto btn-github"
+                data-aos="flip-down" data-aos-anchor-placement="bottom-bottom" data-aos-duration="1000"  data-aos-delay="1000">GitHub</a>
+            </div>
+        </div>
+
+        <footer class="sito-footer">
+            <p>© 2026 Webly portfolio. Tutti i diritti riservati.</p>
+        </footer>
+
+    </div>
+</section>
+
+        <button type="button" class="btn-privacy-palla" id="openPrivacyModal" title="Privacy Policy">
+    <span>i</span>
+</button>
+
+<div class="privacy-modal" id="privacyModal">
+    <div class="privacy-content">
+        <button type="button" class="privacy-close" id="closePrivacyModal">&times;</button>
+        <h3>Privacy Policy</h3>
+        <p class="privacy-data"><strong>Ultimo aggiornamento:</strong> Giugno 2026</p>
+        <div class="privacy-testo-interno">
+            <p>Questo sito web ha uno scopo puramente di portfolio personale. Non viene effettuata alcuna profilazione degli utenti, né vengono utilizzati cookie di tracciamento commerciale o di terze parti.</p>
+            <p><strong>Dati di navigazione:</strong> I sistemi informatici preposti al funzionamento di questo sito acquisiscono, nel corso del loro normale esercizio, alcuni dati la cui trasmissione è implicita nell'uso dei protocolli di comunicazione di Internet.</p>
+            <p><strong>Contatti:</strong> Se mi contatti tramite i link diretti (WhatsApp, Email o GitHub), i tuoi dati personali saranno trattati esclusivamente per rispondere alla tua richiesta e non saranno mai ceduti a terzi.</p>
+        </div>
+    </div>
+</div>
+        
+        <script src="script.js"></script>
+
+          <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+            <script>
+                AOS.init();
+            </script>
+
+    </body>
+</html>
